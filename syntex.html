@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year 2025</title>
+
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: black;
+        font-family: Arial, sans-serif;
+        color: white;
+        text-align: center;
+    }
+
+    canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+
+    .content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 10;
+    }
+
+    h1 {
+        font-size: 55px;
+        color: gold;
+        animation: glow 2s infinite alternate;
+    }
+
+    h2 {
+        font-size: 30px;
+        margin-top: 10px;
+    }
+
+    input {
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 5px;
+        border: none;
+        margin-top: 10px;
+    }
+
+    button {
+        padding: 10px 15px;
+        font-size: 16px;
+        margin-left: 5px;
+        border-radius: 5px;
+        border: none;
+        background: gold;
+        cursor: pointer;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px gold; }
+        to { text-shadow: 0 0 30px gold, 0 0 50px orange; }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music -->
+<audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<canvas id="fireworks"></canvas>
+
+<div class="content">
+    <h1>🎉 Happy New Year 2026 🎉</h1>
+    <h2 id="nameText">Wishing You Joy & Success</h2>
+
+    <input type="text" id="username" placeholder="Enter your name">
+    <button onclick="showName()">Wish Me</button>
+
+    <p style="margin-top:15px;">✨ From Rohit Kumar ✨</p>
+</div>
+
+<script>
+    function showName() {
+        let name = document.getElementById("username").value;
+        if (name !== "") {
+            document.getElementById("nameText").innerText =
+                "Happy New Year, " + name + " 🎊";
+        }
+    }
+
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    function random(min, max) {
+        return Math.random() * (max - min) + min;
+    }
+
+    let particles = [];
+
+    function Particle(x, y) {
+        this.x = x;
+        this.y = y;
+        this.radius = 2;
+        this.color = `hsl(${random(0,360)},100%,50%)`;
+        this.speedX = random(-4,4);
+        this.speedY = random(-4,4);
+        this.life = 100;
+    }
+
+    Particle.prototype.update = function() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.life--;
+    };
+
+    Particle.prototype.draw = function() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI*2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+    };
+
+    function explode(x, y) {
+        for (let i = 0; i < 50; i++) {
+            particles.push(new Particle(x, y));
+        }
+    }
+
+    function animate() {
+        ctx.fillStyle = "rgba(0,0,0,0.2)";
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+
+        if (Math.random() < 0.05) {
+            explode(random(0, canvas.width), random(0, canvas.height/2));
+        }
+
+        particles.forEach((p, i) => {
+            p.update();
+            p.draw();
+            if (p.life <= 0) particles.splice(i,1);
+        });
+
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+</script>
+
+</body>
+</html>
